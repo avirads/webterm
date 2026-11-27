@@ -1,0 +1,34 @@
+{
+	# Terminal TLS front end: terminates HTTPS and proxies to ttyd on localhost.
+	# ttyd's mbedTLS build only sends the leaf certificate, so Caddy (Go TLS)
+	# handles the chain + automatic renewal instead.
+	admin off
+	auto_https disable_redirects
+
+	# keep the reverse-proxied request headers intact for ttyd --check-origin
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+103-154-233-230.sslip.io {
+	encode zstd gzip
+
+	# ACME HTTP-01 happens on :80 automatically; this site listens on :443.
+	reverse_proxy 127.0.0.1:7681 {
+		header_up Host {host}
+		header_up X-Forwarded-Proto {scheme}
+		# terminal sessions are long-lived and idle often
+		transport http {
+			read_timeout 0
+			write_timeout 0
+		}
+	}
+
+	log {
+		output file /var/log/caddy/webterm.log {
+			roll_size 5MiB
+			roll_keep 3
+		}
+	}
+}

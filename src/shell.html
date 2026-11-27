@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0b12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="referrer" content="no-referrer">
+<meta name="generator" content="webterm-ui">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b12'/%3E%3Cpath d='M7 11l5 5-5 5' stroke='%2389b4fa' stroke-width='2.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M15 21h10' stroke='%23cdd6f4' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>/*__XTERM_CSS__*/</style>
+<style>/*__APP_CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <main id="screen"><div id="terminal"></div></main>
+  <div id="voice" role="status" aria-live="polite">
+    <span class="dot" aria-hidden="true"></span>
+    <span id="voice-text">Listening&#8230;</span>
+    <button type="button" data-action="voice-run" id="voice-run" aria-pressed="false" title="Send Enter after each phrase">auto&#8629;</button>
+    <button type="button" data-action="voice-sym" id="voice-sym" aria-pressed="true" title="Speak punctuation like slash, dash, pipe">sym</button>
+    <button type="button" data-action="voice-stop">stop</button>
+  </div>
+  <nav id="keys" aria-label="Terminal keys">
+    <button type="button" class="icon" data-action="kbd" aria-label="Toggle on-screen keyboard" title="Toggle keyboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="6" width="19" height="12" rx="2.2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M8 14h8"/></svg></button>
+    <button type="button" class="icon mic" data-action="voice" aria-pressed="false" aria-label="Voice input" title="Voice input (dictation)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg></button>
+    <button type="button" data-key="esc">Esc</button>
+    <button type="button" data-key="tab">Tab</button>
+    <button type="button" data-sticky="ctrl" aria-pressed="false" title="Sticky Ctrl">Ctrl</button>
+    <button type="button" data-sticky="alt" aria-pressed="false" title="Sticky Alt">Alt</button>
+    <button type="button" data-key="enter">Enter</button>
+    <span class="sep"></span>
+    <button type="button" data-key="left" aria-label="Arrow left">&#8592;</button>
+    <button type="button" data-key="up" aria-label="Arrow up">&#8593;</button>
+    <button type="button" data-key="down" aria-label="Arrow down">&#8595;</button>
+    <button type="button" data-key="right" aria-label="Arrow right">&#8594;</button>
+    <span class="sep"></span>
+    <button type="button" data-key="ctrl-c">^C</button>
+    <button type="button" data-key="ctrl-d">^D</button>
+    <button type="button" data-key="ctrl-z">^Z</button>
+    <button type="button" data-key="ctrl-l">^L</button>
+    <span class="sep"></span>
+    <button type="button" data-key="home">Home</button>
+    <button type="button" data-key="end">End</button>
+    <button type="button" data-key="pgup">PgUp</button>
+    <button type="button" data-key="pgdn">PgDn</button>
+    <span class="sep"></span>
+    <button type="button" data-action="paste">Paste</button>
+    <button type="button" data-action="copy">Copy</button>
+    <span class="sep"></span>
+    <button type="button" data-action="font-dec" aria-label="Smaller text">A&#8722;</button>
+    <button type="button" data-action="font-inc" aria-label="Larger text">A+</button>
+    <button type="button" class="icon" data-action="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+</div>
+<div id="overlay" hidden>
+  <div class="card">
+    <p id="overlay-msg">Connecting&#8230;</p>
+    <button type="button" id="overlay-btn">Reconnect</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>/*__JS__*/</script>
+</body>
+</html>

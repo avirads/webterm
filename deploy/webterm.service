@@ -1,0 +1,17 @@
+[Unit]
+Description=Browser terminal (ttyd + tmux)
+Documentation=https://github.com/tsl0922/ttyd
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/webterm.sh
+Restart=always
+RestartSec=2
+Environment=HOME=/root
+Environment=TERM=xterm-256color
+Environment=PATH=/root/.nvm/versions/node/v22.23.5/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+[Install]
+WantedBy=multi-user.target
