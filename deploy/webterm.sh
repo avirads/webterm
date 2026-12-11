@@ -25,8 +25,8 @@ set -- --port "$PORT" \
     --check-origin \
     --max-clients "$MAX_CLIENTS" \
     --credential "${WEBTERM_CREDENTIAL}" \
-    --index /root/webterm-ui/dist/index.html \
-    --cwd /root
+    --index "${WEBTERM_UI:-/root/webterm-ui}/dist/index.html" \
+    --cwd "${WEBTERM_CWD:-/root}"
 
 if [ -n "${WEBTERM_TLS_CERT:-}" ] && [ -n "${WEBTERM_TLS_KEY:-}" ]; then
     set -- "$@" --ssl --ssl-cert "$WEBTERM_TLS_CERT" --ssl-key "$WEBTERM_TLS_KEY"
