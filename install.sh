@@ -43,7 +43,15 @@ command -v apt-get >/dev/null || { echo "this installer needs apt (Debian/Ubuntu
 echo "==> packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq tmux curl ca-certificates caddy
+apt-get install -y -qq tmux curl ca-certificates gnupg
+if ! apt-get install -y -qq caddy; then
+    # Not in this release's own repos (older Debian/Ubuntu): use Caddy's official apt repo.
+    echo "    caddy not in distro repos, adding Caddy's official repo"
+    curl -fsSL https://dl.cloudsmith.io/public/caddy/stable/gpg.key | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+    echo "deb [signed-by=/usr/share/keyrings/caddy-stable-archive-keyring.gpg] https://dl.cloudsmith.io/public/caddy/stable/deb/debian any-version main" > /etc/apt/sources.list.d/caddy-stable.list
+    apt-get update -qq
+    apt-get install -y -qq caddy
+fi
 
 echo "==> ttyd"
 if [ ! -x /usr/local/bin/ttyd ]; then
